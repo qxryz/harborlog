@@ -1,0 +1,5 @@
+body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 52rem; color: #1d2b36; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: .35rem .5rem; border-bottom: 1px solid #dde4ea; }
+tr.cancelled { color: #8a98a5; text-decoration: line-through; }
+li.log.fuel strong { color: #a05a00; }

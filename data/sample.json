@@ -1,0 +1,714 @@
+{
+  "version": 1,
+  "harbor": {
+    "name": "小湾码头",
+    "tz": "Europe/Lisbon",
+    "taxBp": 600,
+    "season": "04-01/10-31"
+  },
+  "berths": [
+    {
+      "id": "A01",
+      "name": "A01",
+      "pier": "A",
+      "lengthM": 9,
+      "maxDraftM": 1.5,
+      "rate": 27.5,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "A02",
+      "pier": "A",
+      "lengthM": 9,
+      "maxDraftM": 1.5,
+      "rate": 27.5,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "A03",
+      "pier": "A",
+      "lengthM": 9,
+      "maxDraftM": 1.5,
+      "rate": 27.5,
+      "amenities": [
+        "power",
+        "water"
+      ],
+      "_note": "靠近淡水龙头，别分给大船"
+    },
+    {
+      "id": "A04",
+      "name": "A04",
+      "pier": "A",
+      "lengthM": 9,
+      "maxDraftM": 1.5,
+      "rate": 27.5,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "B01",
+      "pier": "B",
+      "lengthM": 13,
+      "maxDraftM": 2,
+      "rate": 41.99,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "B02",
+      "pier": "B",
+      "lengthM": 13,
+      "maxDraftM": 2,
+      "rate": 41.99,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "B03",
+      "pier": "B",
+      "lengthM": 13,
+      "maxDraftM": 2,
+      "rate": 41.99,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "B04",
+      "pier": "B",
+      "lengthM": 13,
+      "maxDraftM": 2,
+      "rate": 41.99,
+      "amenities": [
+        "power",
+        "water"
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "C01",
+      "pier": "C",
+      "lengthM": 20,
+      "maxDraftM": 3,
+      "rate": 74.95,
+      "amenities": [
+        "power",
+        "water",
+        "fuel"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "C02",
+      "pier": "C",
+      "lengthM": 20,
+      "maxDraftM": 3,
+      "rate": 74.95,
+      "amenities": [
+        "power",
+        "water",
+        "fuel"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "C03",
+      "pier": "C",
+      "lengthM": 24,
+      "maxDraftM": 3.5,
+      "rate": 94.5,
+      "amenities": [
+        "power",
+        "water",
+        "fuel"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "C04",
+      "pier": "C",
+      "lengthM": 24,
+      "maxDraftM": 3.5,
+      "rate": 94.5,
+      "amenities": [
+        "power",
+        "water",
+        "fuel"
+      ]
+    }
+  ],
+  "boats": [
+    {
+      "id": "boat-01",
+      "name": "海燕号",
+      "registration": "PT-1043-L",
+      "lengthM": 8.4,
+      "draftM": 1.2,
+      "owner": "周宁"
+    },
+    {
+      "id": "boat-02",
+      "name": "北风",
+      "registration": "PT-2210-F",
+      "lengthM": 11.8,
+      "draftM": 1.9,
+      "owner": "吴潮"
+    },
+    {
+      "id": "boat-03",
+      "name": "白鹭",
+      "registration": "PT-0911-L",
+      "lengthM": 7.9,
+      "draftM": 1.1,
+      "owner": "郑小满"
+    },
+    {
+      "id": "boat-04",
+      "name": "远洋一号",
+      "registration": "PT-5521-F",
+      "lengthM": 18.5,
+      "draftM": 2.8,
+      "owner": "陈港务有限公司"
+    },
+    {
+      "id": "boat-05",
+      "name": "小鲸",
+      "registration": "PT-3088-S",
+      "lengthM": 9,
+      "draftM": 1.4,
+      "owner": "林舟"
+    },
+    {
+      "id": "boat-06",
+      "name": "蓝岛",
+      "registration": "PT-4410-L",
+      "lengthM": 12.6,
+      "draftM": 1.8,
+      "owner": "黄, 阿福"
+    },
+    {
+      "id": "boat-07",
+      "name": "晨星",
+      "registration": "PT-1200-F",
+      "lengthM": 10.2,
+      "draftM": 1.6,
+      "owner": "何岚",
+      "insurance": {
+        "policy": "HZ-88-1204",
+        "until": "2027-01-31"
+      }
+    },
+    {
+      "id": "boat-08",
+      "name": "Sea Breeze",
+      "registration": "PT-7001-L",
+      "lengthM": 22,
+      "draftM": 3.1,
+      "owner": "Marta Silva"
+    },
+    {
+      "id": "boat-09",
+      "name": "雁归",
+      "registration": "PT-6612-S",
+      "lengthM": 8.8,
+      "draftM": 1.3,
+      "owner": "孙悦"
+    },
+    {
+      "id": "boat-10",
+      "name": "天狼",
+      "registration": "PT-8123-F",
+      "lengthM": 14.2,
+      "draftM": 2.1,
+      "owner": "蒋\"老K\"凯"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk-001",
+      "berthId": "A01",
+      "boatId": "boat-01",
+      "from": "2026-05-28",
+      "to": "2026-06-03",
+      "status": "confirmed",
+      "nights": 6,
+      "total": 174.9,
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "bk-002",
+      "berthId": "A01",
+      "boatId": "boat-03",
+      "from": "2026-06-05",
+      "to": "2026-06-08",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 87.45,
+      "createdAt": "2026-05-02T10:00:00.000Z"
+    },
+    {
+      "id": "bk-003",
+      "berthId": "A01",
+      "boatId": "boat-05",
+      "from": "2026-06-10",
+      "to": "2026-06-24",
+      "status": "confirmed",
+      "nights": 14,
+      "total": 367.29,
+      "createdAt": "2026-05-03T10:00:00.000Z"
+    },
+    {
+      "id": "bk-004",
+      "berthId": "A02",
+      "boatId": "boat-09",
+      "from": "2026-06-01",
+      "to": "2026-06-04",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 87.45,
+      "createdAt": "2026-05-04T10:00:00.000Z"
+    },
+    {
+      "id": "bk-005",
+      "berthId": "A02",
+      "boatId": "boat-01",
+      "from": "2026-06-06",
+      "to": "2026-06-07",
+      "status": "confirmed",
+      "nights": 1,
+      "total": 29.15,
+      "createdAt": "2026-05-05T10:00:00.000Z"
+    },
+    {
+      "id": "bk-006",
+      "berthId": "A02",
+      "boatId": "boat-03",
+      "from": "2026-06-12",
+      "to": "2026-06-19",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 183.65,
+      "createdAt": "2026-05-06T10:00:00.000Z"
+    },
+    {
+      "id": "bk-007",
+      "berthId": "A03",
+      "boatId": "boat-05",
+      "from": "2026-06-02",
+      "to": "2026-06-05",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 87.45,
+      "createdAt": "2026-05-07T10:00:00.000Z"
+    },
+    {
+      "id": "bk-008",
+      "berthId": "A03",
+      "boatId": "boat-09",
+      "from": "2026-06-20",
+      "to": "2026-06-27",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 183.65,
+      "createdAt": "2026-05-08T10:00:00.000Z"
+    },
+    {
+      "id": "bk-009",
+      "berthId": "A04",
+      "boatId": "boat-01",
+      "from": "2026-06-15",
+      "to": "2026-06-18",
+      "status": "cancelled",
+      "nights": 3,
+      "total": 87.45,
+      "createdAt": "2026-05-09T10:00:00.000Z",
+      "cancelledAt": "2026-06-14",
+      "cancellationFee": 43.73
+    },
+    {
+      "id": "bk-010",
+      "berthId": "A04",
+      "boatId": "boat-03",
+      "from": "2026-06-25",
+      "to": "2026-06-28",
+      "status": "cancelled",
+      "nights": 3,
+      "total": 87.45,
+      "createdAt": "2026-05-10T10:00:00.000Z",
+      "cancelledAt": "2026-06-10",
+      "cancellationFee": 0
+    },
+    {
+      "id": "bk-011",
+      "berthId": "B01",
+      "boatId": "boat-02",
+      "from": "2026-06-01",
+      "to": "2026-06-06",
+      "status": "confirmed",
+      "nights": 5,
+      "total": 222.55,
+      "createdAt": "2026-05-11T10:00:00.000Z"
+    },
+    {
+      "id": "bk-012",
+      "berthId": "B01",
+      "boatId": "boat-06",
+      "from": "2026-06-08",
+      "to": "2026-06-11",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 133.53,
+      "createdAt": "2026-05-12T10:00:00.000Z"
+    },
+    {
+      "id": "bk-013",
+      "berthId": "B01",
+      "boatId": "boat-07",
+      "from": "2026-06-13",
+      "to": "2026-06-14",
+      "status": "cancelled",
+      "nights": 1,
+      "total": 44.51,
+      "createdAt": "2026-05-13T10:00:00.000Z",
+      "cancelledAt": "2026-06-13",
+      "cancellationFee": 22.26
+    },
+    {
+      "id": "bk-014",
+      "berthId": "B02",
+      "boatId": "boat-07",
+      "from": "2026-06-03",
+      "to": "2026-06-10",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 280.41,
+      "createdAt": "2026-05-14T10:00:00.000Z"
+    },
+    {
+      "id": "bk-015",
+      "berthId": "B02",
+      "boatId": "boat-02",
+      "from": "2026-06-14",
+      "to": "2026-06-21",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 280.41,
+      "createdAt": "2026-05-15T10:00:00.000Z"
+    },
+    {
+      "id": "bk-016",
+      "berthId": "B03",
+      "boatId": "boat-06",
+      "from": "2026-06-05",
+      "to": "2026-06-09",
+      "status": "confirmed",
+      "nights": 4,
+      "total": 178.04,
+      "createdAt": "2026-05-16T10:00:00.000Z"
+    },
+    {
+      "id": "bk-017",
+      "berthId": "B03",
+      "boatId": "boat-02",
+      "from": "2026-07-10",
+      "to": "2026-07-15",
+      "status": "confirmed",
+      "nights": 5,
+      "total": 222.55,
+      "createdAt": "2026-05-17T10:00:00.000Z"
+    },
+    {
+      "id": "bk-018",
+      "berthId": "B04",
+      "boatId": "boat-07",
+      "from": "2026-06-18",
+      "to": "2026-06-20",
+      "status": "cancelled",
+      "nights": 2,
+      "total": 89.02,
+      "createdAt": "2026-05-18T10:00:00.000Z",
+      "cancelledAt": "2026-06-17",
+      "cancellationFee": 44.51
+    },
+    {
+      "id": "bk-019",
+      "berthId": "B04",
+      "boatId": "boat-06",
+      "from": "2026-06-22",
+      "to": "2026-06-29",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 280.41,
+      "createdAt": "2026-05-19T10:00:00.000Z"
+    },
+    {
+      "id": "bk-020",
+      "berthId": "C01",
+      "boatId": "boat-04",
+      "from": "2026-06-01",
+      "to": "2026-07-05",
+      "status": "confirmed",
+      "nights": 34,
+      "total": 2160.96,
+      "createdAt": "2026-05-20T10:00:00.000Z",
+      "_note": "长住，月付"
+    },
+    {
+      "id": "bk-021",
+      "berthId": "C02",
+      "boatId": "boat-10",
+      "from": "2026-06-07",
+      "to": "2026-06-10",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 238.34,
+      "createdAt": "2026-05-21T10:00:00.000Z"
+    },
+    {
+      "id": "bk-022",
+      "berthId": "C02",
+      "boatId": "boat-04",
+      "from": "2026-06-15",
+      "to": "2026-06-20",
+      "status": "confirmed",
+      "nights": 5,
+      "total": 397.24,
+      "createdAt": "2026-05-22T10:00:00.000Z"
+    },
+    {
+      "id": "bk-023",
+      "berthId": "C03",
+      "boatId": "boat-08",
+      "from": "2026-06-02",
+      "to": "2026-06-09",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 631.07,
+      "createdAt": "2026-05-23T10:00:00.000Z"
+    },
+    {
+      "id": "bk-024",
+      "berthId": "C03",
+      "boatId": "boat-10",
+      "from": "2026-06-16",
+      "to": "2026-06-18",
+      "status": "confirmed",
+      "nights": 2,
+      "total": 200.34,
+      "createdAt": "2026-05-24T10:00:00.000Z"
+    },
+    {
+      "id": "bk-025",
+      "berthId": "C04",
+      "boatId": "boat-08",
+      "from": "2026-06-11",
+      "to": "2026-06-14",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 300.51,
+      "createdAt": "2026-05-25T10:00:00.000Z"
+    },
+    {
+      "id": "bk-026",
+      "berthId": "C04",
+      "boatId": "boat-10",
+      "from": "2026-06-24",
+      "to": "2026-06-30",
+      "status": "confirmed",
+      "nights": 6,
+      "total": 601.02,
+      "createdAt": "2026-05-01T10:00:00.000Z"
+    },
+    {
+      "id": "bk-027",
+      "berthId": "A01",
+      "boatId": "boat-09",
+      "from": "2026-07-01",
+      "to": "2026-07-04",
+      "status": "confirmed",
+      "nights": 3,
+      "total": 87.45,
+      "createdAt": "2026-05-02T10:00:00.000Z"
+    },
+    {
+      "id": "bk-028",
+      "berthId": "B01",
+      "boatId": "boat-02",
+      "from": "2026-07-02",
+      "to": "2026-07-09",
+      "status": "confirmed",
+      "nights": 7,
+      "total": 280.41,
+      "createdAt": "2026-05-03T10:00:00.000Z"
+    },
+    {
+      "id": "bk-029",
+      "berthId": "C02",
+      "boatId": "boat-08",
+      "from": "2026-07-12",
+      "to": "2026-07-14",
+      "status": "confirmed",
+      "nights": 2,
+      "total": 158.89,
+      "createdAt": "2026-05-04T10:00:00.000Z"
+    },
+    {
+      "id": "bk-030",
+      "berthId": "B03",
+      "boatId": "boat-06",
+      "from": "2026-06-28",
+      "to": "2026-06-30",
+      "status": "confirmed",
+      "nights": 2,
+      "total": 89.02,
+      "createdAt": "2026-05-05T10:00:00.000Z"
+    },
+    {
+      "id": "bk-031",
+      "berthId": "A02",
+      "boatId": "boat-05",
+      "from": "2026-07-20",
+      "to": "2026-07-22",
+      "status": "confirmed",
+      "nights": 2,
+      "total": 58.3,
+      "createdAt": "2026-05-06T10:00:00.000Z"
+    },
+    {
+      "id": "bk-032",
+      "berthId": "B02",
+      "boatId": "boat-06",
+      "from": "2026-07-03",
+      "to": "2026-07-05",
+      "status": "confirmed",
+      "nights": 2,
+      "total": 89.02,
+      "createdAt": "2026-05-07T10:00:00.000Z"
+    }
+  ],
+  "logbook": [
+    {
+      "id": "lg-01",
+      "boatId": "boat-01",
+      "at": "2026-05-28T09:10:00+01:00",
+      "kind": "arrival",
+      "text": "抵港，西北风 3 级",
+      "depthM": 2.4
+    },
+    {
+      "id": "lg-02",
+      "boatId": "boat-01",
+      "at": "2026-06-03T08:40:00Z",
+      "kind": "departure",
+      "text": "出港，去外海"
+    },
+    {
+      "id": "lg-03",
+      "boatId": "boat-04",
+      "at": "2026-06-01 11:00",
+      "kind": "arrival",
+      "text": "从锡尼什过来，一夜无风",
+      "weather": "calm"
+    },
+    {
+      "id": "lg-04",
+      "boatId": "boat-04",
+      "at": "2026-06-01T12:30:00+01:00",
+      "kind": "fuel",
+      "text": "加柴油",
+      "litres": 180
+    },
+    {
+      "id": "lg-05",
+      "boatId": "boat-08",
+      "at": "2026-06-02T10:05:00+01:00",
+      "kind": "arrival",
+      "text": "抵港，需要岸电"
+    },
+    {
+      "id": "lg-06",
+      "boatId": "boat-02",
+      "at": "2026-06-01T07:55:00Z",
+      "kind": "arrival",
+      "text": "抵港"
+    },
+    {
+      "id": "lg-07",
+      "boatId": "boat-02",
+      "at": "2026-06-05T16:20:00+01:00",
+      "kind": "fuel",
+      "text": "加汽油",
+      "litres": 64.5
+    },
+    {
+      "id": "lg-08",
+      "boatId": "boat-07",
+      "at": "2026-06-03T14:00:00+01:00",
+      "kind": "arrival",
+      "text": "抵港，发动机有异响"
+    },
+    {
+      "id": "lg-09",
+      "boatId": "boat-07",
+      "at": "2026-06-04T09:00:00+01:00",
+      "kind": "maintenance",
+      "text": "换了燃油滤芯"
+    },
+    {
+      "id": "lg-10",
+      "boatId": "boat-10",
+      "at": "2026-06-07T18:45:00+02:00",
+      "kind": "arrival",
+      "text": "抵港，吃水测得 2.0 米",
+      "depthM": 3.1
+    },
+    {
+      "id": "lg-11",
+      "boatId": "boat-05",
+      "at": "2026-06-02T13:15:00Z",
+      "kind": "arrival",
+      "text": "抵港"
+    },
+    {
+      "id": "lg-12",
+      "boatId": "boat-05",
+      "at": "2026-06-05T08:00:00Z",
+      "kind": "departure",
+      "text": "出港"
+    },
+    {
+      "id": "lg-13",
+      "boatId": "boat-09",
+      "at": "2026-06-01T09:30:00+01:00",
+      "kind": "arrival",
+      "text": "抵港"
+    },
+    {
+      "id": "lg-14",
+      "boatId": "boat-09",
+      "at": "2026-06-04T10:10:00+01:00",
+      "kind": "departure",
+      "text": "出港，回家"
+    }
+  ]
+}
