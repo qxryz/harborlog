@@ -68,3 +68,20 @@ test('the web page is served', async t => {
   assert.equal(response.status, 200);
   assert.match(await response.text(), /harborlog/);
 });
+test('cancel: early is free, late costs half, twice is a conflict', async t => {
+  const { call } = await withServer(t);
+  const early = await call('POST', '/api/bookings/bk-002/cancel?today=2026-06-01');
+  assert.equal(early.status, 200);
+  assert.equal(early.body.cancellationFee, 0);
+  const late = await call('POST', '/api/bookings/bk-004/cancel?today=2026-06-01');
+  assert.equal(late.body.status, 'cancelled');
+  assert.ok(late.body.cancellationFee > 0);
+  assert.equal((await call('POST', '/api/bookings/bk-004/cancel')).status, 409);
+});
+test('revenue report for June', async t => {
+  const { call } = await withServer(t);
+  const report = (await call('GET', '/api/reports/revenue?month=2026-06')).body;
+  assert.equal(report.month, '2026-06');
+  assert.ok(report.confirmedCount > 10);
+  assert.ok(Math.abs(report.total - (report.bookingRevenue + report.cancellationFees)) < 0.005);
+});

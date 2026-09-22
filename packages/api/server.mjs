@@ -13,6 +13,7 @@ import { mergeLogs } from '../core/logbook.mjs';
 import { normalizeRegistration } from '../core/boats.mjs';
 import { convert } from '../core/units.mjs';
 import { todayString } from '../core/dates.mjs';
+import { revenueReport } from '../core/reports.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.join(here, '..', '..', 'web');
@@ -101,6 +102,22 @@ export async function startServer({ dataDir, env = process.env, port = 0 } = {})
       const booking = db.bookings.find(entry => entry.id === parts[2]);
       if (!booking) throw new HttpError(404, 'not_found', '没有这个预订');
       return [200, booking];
+    }
+    if (method === 'POST' && parts[1] === 'bookings' && parts[3] === 'cancel') {
+      const db = await load(dataDir);
+      const booking = db.bookings.find(entry => entry.id === parts[2]);
+      if (!booking) throw new HttpError(404, 'not_found', '没有这个预订');
+      if (booking.status === 'cancelled') throw new HttpError(409, 'already_cancelled', '已经取消过了');
+      const today = url.searchParams.get('today') ?? todayString();
+      booking.status = 'cancelled';
+      booking.cancelledAt = today;
+      booking.cancellationFee = cancellationFeeCents(Math.round(booking.total * 100), booking.from, today) / 100;
+      await save(dataDir, db);
+      return [200, booking];
+    }
+    if (method === 'GET' && url.pathname === '/api/reports/revenue') {
+      const db = await load(dataDir);
+      return [200, revenueReport(db.bookings, url.searchParams.get('month'))];
     }
 
     if (method === 'GET' && url.pathname === '/api/logbook') {

@@ -26,6 +26,11 @@
 - `GET /api/bookings?status=&berthId=&boatId=&page=1&perPage=20` 按入住日期、再按 id 排序。**页码从 1 开始**；`perPage` 最大 100；响应是 `{ items, page, perPage, total, pages }`，`pages` 是总页数（向上取整）。
 - `POST /api/bookings` `{ berthId, boatId, from, to, note? }`，入住 `from`，离开 `to`，`to` 必须晚于 `from`。成功返回 201，含 `nights`、`total`（欧元）。
 - `GET /api/bookings/:id`
+- `POST /api/bookings/:id/cancel?today=YYYY-MM-DD` 取消。`today` 只在测试时用，默认是今天。返回的预订里有 `cancellationFee`。已取消的再取消返回 409。规则见 `docs/POLICY.md`。
+
+## 报表
+
+- `GET /api/reports/revenue?month=YYYY-MM` 返回 `{ month, confirmedCount, cancelledCount, nights, bookingRevenue, cancellationFees, total }`，金额是欧元。哪些算进去见 `docs/POLICY.md`。
 
 ## 航行日志
 
