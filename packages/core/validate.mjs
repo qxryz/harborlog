@@ -33,3 +33,10 @@ export function validateBooking(body) {
   const note = text(body, 'note', { max: 200 });
   return note === undefined ? input : { ...input, note };
 }
+
+export function validateWaitlist(body) {
+  ensure(body, ['boatId', 'berthId', 'from', 'to']);
+  const input = { boatId: text(body, 'boatId', { required: true }), berthId: text(body, 'berthId', { required: true }), from: text(body, 'from', { required: true }), to: text(body, 'to', { required: true }) };
+  for (const key of ['from', 'to']) if (!/^\d{4}-\d{2}-\d{2}$/.test(input[key])) throw new ValidationError(`${key} 要写成 YYYY-MM-DD`);
+  return input;
+}

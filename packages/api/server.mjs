@@ -5,7 +5,7 @@ import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, save } from '../core/storage.mjs';
-import { validateBooking, validateBoat, ValidationError } from '../core/validate.mjs';
+import { validateBooking, validateBoat, validateWaitlist, ValidationError } from '../core/validate.mjs';
 import { findConflict, fits, quote, cancellationFeeCents } from '../core/bookings.mjs';
 import { availableBerths } from '../core/availability.mjs';
 import { paginate } from '../core/paging.mjs';
@@ -14,6 +14,7 @@ import { normalizeRegistration } from '../core/boats.mjs';
 import { convert } from '../core/units.mjs';
 import { todayString } from '../core/dates.mjs';
 import { revenueReport } from '../core/reports.mjs';
+import { enqueue } from '../core/waitlist.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.join(here, '..', '..', 'web');
@@ -118,6 +119,14 @@ export async function startServer({ dataDir, env = process.env, port = 0 } = {})
     if (method === 'GET' && url.pathname === '/api/reports/revenue') {
       const db = await load(dataDir);
       return [200, revenueReport(db.bookings, url.searchParams.get('month'))];
+    }
+
+    if (method === 'POST' && url.pathname === '/api/waitlist') {
+      const input = validateWaitlist(body);
+      const db = await load(dataDir);
+      const entry = enqueue(db, input);
+      await save(dataDir, db);
+      return [201, entry];
     }
 
     if (method === 'GET' && url.pathname === '/api/logbook') {
