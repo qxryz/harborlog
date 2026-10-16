@@ -14,7 +14,7 @@ import { normalizeRegistration } from '../core/boats.mjs';
 import { convert } from '../core/units.mjs';
 import { todayString } from '../core/dates.mjs';
 import { revenueReport } from '../core/reports.mjs';
-import { enqueue } from '../core/waitlist.mjs';
+import { enqueue, withPositions } from '../core/waitlist.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.join(here, '..', '..', 'web');
@@ -126,7 +126,11 @@ export async function startServer({ dataDir, env = process.env, port = 0 } = {})
       const db = await load(dataDir);
       const entry = enqueue(db, input);
       await save(dataDir, db);
-      return [201, entry];
+      return [201, withPositions(db.waitlist).find(item => item.id === entry.id)];
+    }
+    if (method === 'GET' && url.pathname === '/api/waitlist') {
+      const db = await load(dataDir);
+      return [200, withPositions(db.waitlist ?? [])];
     }
 
     if (method === 'GET' && url.pathname === '/api/logbook') {

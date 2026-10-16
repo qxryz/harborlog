@@ -41,3 +41,8 @@
 
 - `GET /api/attachments/:name` 下载数据目录里 `attachments/` 下的文件。
 - `POST /api/admin/backup`，请求头 `x-admin-token`，把 `db.json` 复制进 `backups/`，返回 201 和 `{ name }`。
+
+## 等候名单（做了一半）
+
+- `POST /api/waitlist` `{ boatId, berthId, from, to }` 登记，返回 201 和 `position`。
+- `GET /api/waitlist` 列表。
