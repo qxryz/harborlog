@@ -1,35 +1,47 @@
+// One table describes every field of every request body; unknown fields are rejected.
 export class ValidationError extends Error {
   constructor(message) { super(message); this.name = 'ValidationError'; }
 }
 
-const ensure = (body, allowed) => {
-  for (const key of Object.keys(body)) if (!allowed.includes(key)) throw new ValidationError(`未知字段：${key}`);
-};
-const text = (body, key, { required = false, max = 80 } = {}) => {
-  const value = body[key];
-  if (value === undefined || value === '') { if (required) throw new ValidationError(`缺少 ${key}`); return undefined; }
-  if (typeof value !== 'string') throw new ValidationError(`${key} 要是文字`);
-  if (value.length > max) throw new ValidationError(`${key} 太长`);
-  return value.trim();
-};
-const number = (body, key, min, max) => {
-  const value = body[key];
-  if (value === undefined) throw new ValidationError(`缺少 ${key}`);
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) throw new ValidationError(`${key} 不对`);
-  return value;
+const SCHEMAS = {
+  boat: {
+    name: { type: 'string', required: true, max: 80 },
+    registration: { type: 'string', required: true, max: 20 },
+    lengthM: { type: 'number', required: true, min: 1, max: 200 },
+    draftM: { type: 'number', required: true, min: 0.1, max: 20 },
+    owner: { type: 'string', max: 80 },
+  },
+  booking: {
+    berthId: { type: 'string', required: true },
+    boatId: { type: 'string', required: true },
+    from: { type: 'date', required: true },
+    to: { type: 'date', required: true },
+    note: { type: 'string', max: 200 },
+  },
 };
 
-export function validateBoat(body) {
-  ensure(body, ['name', 'registration', 'lengthM', 'draftM', 'owner']);
-  const boat = { name: text(body, 'name', { required: true }), registration: text(body, 'registration', { required: true, max: 20 }), lengthM: number(body, 'lengthM', 1, 200), draftM: number(body, 'draftM', 0.1, 20) };
-  const owner = text(body, 'owner');
-  return owner === undefined ? boat : { ...boat, owner };
-}
+const TYPES = {
+  string: value => typeof value === 'string',
+  number: value => typeof value === 'number' && Number.isFinite(value),
+  date: value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value),
+};
 
-export function validateBooking(body) {
-  ensure(body, ['berthId', 'boatId', 'from', 'to', 'note']);
-  const input = { berthId: text(body, 'berthId', { required: true }), boatId: text(body, 'boatId', { required: true }), from: text(body, 'from', { required: true }), to: text(body, 'to', { required: true }) };
-  for (const key of ['from', 'to']) if (!/^\d{4}-\d{2}-\d{2}$/.test(input[key])) throw new ValidationError(`${key} 要写成 YYYY-MM-DD`);
-  const note = text(body, 'note', { max: 200 });
-  return note === undefined ? input : { ...input, note };
+export function validate(kind, body) {
+  const schema = SCHEMAS[kind];
+  for (const key of Object.keys(body)) {
+    if (!(key in schema)) throw new ValidationError(`未知字段：${key}`);
+  }
+  const clean = {};
+  for (const [key, rule] of Object.entries(schema)) {
+    const value = body[key];
+    if (value === undefined || value === '') {
+      if (rule.required) throw new ValidationError(`缺少 ${key}`);
+      continue;
+    }
+    if (!TYPES[rule.type](value)) throw new ValidationError(`${key} 的类型不对（需要 ${rule.type}）`);
+    if (rule.max !== undefined && (typeof value === 'string' ? value.length : value) > rule.max) throw new ValidationError(`${key} 太大`);
+    if (rule.min !== undefined && value < rule.min) throw new ValidationError(`${key} 太小`);
+    clean[key] = typeof value === 'string' ? value.trim() : value;
+  }
+  return clean;
 }

@@ -5,7 +5,7 @@ import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, save } from '../core/storage.mjs';
-import { validateBooking, validateBoat, ValidationError } from '../core/validate.mjs';
+import { validate, ValidationError } from '../core/validate.mjs';
 import { findConflict, fits, quote, cancellationFeeCents } from '../core/bookings.mjs';
 import { availableBerths } from '../core/availability.mjs';
 import { paginate } from '../core/paging.mjs';
@@ -60,7 +60,7 @@ export async function startServer({ dataDir, env = process.env, port = 0 } = {})
       return [200, db.boats];
     }
     if (method === 'POST' && url.pathname === '/api/boats') {
-      const input = validateBoat(body);
+      const input = validate('boat', body);
       const db = await load(dataDir);
       if (db.boats.some(boat => normalizeRegistration(boat.registration) === normalizeRegistration(input.registration))) {
         throw new HttpError(409, 'duplicate', '这个注册号已经有船了');
@@ -85,7 +85,7 @@ export async function startServer({ dataDir, env = process.env, port = 0 } = {})
       return [200, paginate(rows, { page: Number(searchParams.get('page') ?? 1), perPage: Number(searchParams.get('perPage') ?? 20) })];
     }
     if (method === 'POST' && url.pathname === '/api/bookings') {
-      const input = validateBooking(body);
+      const input = validate('booking', body);
       const db = await load(dataDir);
       const berth = db.berths.find(entry => entry.id === input.berthId);
       const boat = db.boats.find(entry => entry.id === input.boatId);
