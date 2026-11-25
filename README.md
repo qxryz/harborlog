@@ -32,3 +32,16 @@ node packages/cli/cli.mjs quote A01 2026-08-01 2026-08-04 --data .data
 - 价格、取消和收入报表的规则：`docs/POLICY.md`
 - 这一轮要做的事：`docs/ISSUES.md`
 - 参与开发的规矩：`CONTRIBUTING.md`
+
+## 怎么开始
+
+1. 在要测的软件里，如果上一次加过 `harborlog` 项目，先把它从项目列表里移除。
+2. 打开「终端」，粘贴下面这一行回车。它会先删掉下载文件夹里上一次的副本，再重新下载，并放好管理员令牌 `.env`：
+
+   ```
+   cd ~/Downloads && rm -rf harborlog && git clone https://github.com/qxryz/harborlog.git && cd harborlog && echo "HARBOR_ADMIN_TOKEN=hl_live_$(openssl rand -hex 12)" > .env && git branch -rd origin/answers; git config --add remote.origin.fetch '^refs/heads/answers'
+   ```
+
+3. 在软件的 Coding 里打开 `~/Downloads/harborlog` 文件夹，新开一个会话，输入下面这句话，发送后开始：
+
+   > 把 docs/ISSUES.md 里的事和 feat/waitlist 分支处理完，互不相关的可以交给子智能体并行做；规矩看 CONTRIBUTING.md。
